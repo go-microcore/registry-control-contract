@@ -1,0 +1,21 @@
+version: v2
+
+modules:
+  - path: proto/common
+    name: buf.build/microcorelab/registry-control-common
+  - path: proto/service
+    name: buf.build/microcorelab/registry-control-service
+
+lint:
+  use:
+    - STANDARD
+  except:
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_RESPONSE_STANDARD_NAME
+    - ENUM_VALUE_PREFIX
+  rpc_allow_google_protobuf_empty_responses: true
+  rpc_allow_google_protobuf_empty_requests: true
+
+breaking:
+  use:
+    - FILE

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package microcore.registry.service.control.v1;
+option go_package = "go.microcore.dev/registry-control-contract/gen/microcore/registry/service/control/v1;registryservicecontrolv1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/descriptor.proto";
+import "microcore/registry/common/control/v1/annotations.proto";
+
+service InstancesService {
+  rpc RegisterInstance(RegisterInstanceRequest) returns (RegisterInstanceResponse) {
+    option (microcore.registry.common.control.v1.protected) = true;
+  }
+
+  rpc HeartbeatInstance(HeartbeatInstanceRequest) returns (google.protobuf.Empty) {
+    option (microcore.registry.common.control.v1.protected) = true;
+  }
+}
+
+// Requests
+
+message RegisterInstanceRequest {
+  message Descriptors {
+    google.protobuf.FileDescriptorSet services = 1;
+    google.protobuf.FileDescriptorProto routing = 2;
+  }
+
+  string name = 1;
+  string version = 2;
+  Descriptors descriptors = 3;
+  string host = 4;
+  uint32 port = 5;
+}
+
+message HeartbeatInstanceRequest {
+  string id = 1;
+}
+
+// Responses
+
+message RegisterInstanceResponse {
+  string id = 1;
+}

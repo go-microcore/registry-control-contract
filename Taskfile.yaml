@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Run gen
+    cmds:
+      - task: gen
+
+  gen:
+    desc: Generates code, OpenAPI specs and descriptors from Buf-managed Protobuf schemas
+    cmds:
+      - go tool buf generate

@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package microcore.registry.common.control.v1;
+option go_package = "go.microcore.dev/registry-control-contract/gen/microcore/registry/common/control/v1;registrycommoncontrolv1";
+
+import "google/protobuf/descriptor.proto";
+
+message RoutingPrefix {
+  string http = 1;
+  string grpc = 2;
+}
+
+// Reserved field number range for Microcore Registry Control extensions: 77100–77199.
+
+extend google.protobuf.MethodOptions {
+  optional bool protected = 77100;
+}
+
+extend google.protobuf.FileOptions {
+  RoutingPrefix routing_prefix = 77101;
+}
